@@ -1,0 +1,2 @@
+var bootstrap=function(){"use strict";function t(o){return o==null||typeof o=="function"?{main:o}:o}const r=t(()=>{console.log("Skool Downloader WXT bootstrap entrypoint (no-op).")});function i(){}function n(o,...c){}const e={debug:(...o)=>n(console.debug,...o),log:(...o)=>n(console.log,...o),warn:(...o)=>n(console.warn,...o),error:(...o)=>n(console.error,...o)};return(async()=>{try{return await r.main()}catch(o){throw e.error('The unlisted script "bootstrap" crashed on startup!',o),o}})()}();
+bootstrap;

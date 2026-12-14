@@ -1,0 +1,199 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Mindvalley",
+  "description": "Download videos and audio lessons from Mindvalley. Supports HLS streams, direct MP3 lessons, plus loom, youtube, vimeo, wistia embeds.",
+  "version": "4.0.19",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "cookies",
+    "webRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://vimeo.com/*",
+    "https://*.vimeo.com/*",
+    "https://*.vimeocdn.com/*",
+    "https://*.cloudfront.net/*",
+    "https://unpkg.com/*",
+    "https://api.gumroad.com/*",
+    "https://player.vimeo.com/*",
+    "https://www.loom.com/*",
+    "https://*.loom.com/*",
+    "https://*.loomcdn.com/*",
+    "https://www.youtube.com/*",
+    "https://*.youtube.com/*",
+    "https://youtu.be/*",
+    "https://*.googlevideo.com/*",
+    "https://*.googleapis.com/*",
+    "https://wistia.com/*",
+    "https://*.wistia.com/*",
+    "https://wistia.net/*",
+    "https://*.wistia.net/*",
+    "https://fast.wistia.net/*",
+    "https://fast.wistia.com/*",
+    "https://mindvalley.com/*",
+    "https://*.mindvalley.com/*",
+    "https://otfp.mindvalley.com/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mindvalley.com/*",
+        "https://*.mindvalley.com/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "content-enhanced-modular.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://vimeo.com/*",
+        "https://*.vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://www.loom.com/*",
+        "https://*.loom.com/*",
+        "https://www.youtube.com/*",
+        "https://*.youtube.com/*",
+        "https://youtu.be/*",
+        "https://wistia.com/*",
+        "https://*.wistia.com/*",
+        "https://wistia.net/*",
+        "https://*.wistia.net/*",
+        "https://fast.wistia.net/*",
+        "https://fast.wistia.com/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "content-enhanced-modular.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Downloader for Mindvalley"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "log.js",
+        "download-manager/integration-helper.js",
+        "download-manager/download-manager.js",
+        "download-manager/download-manager-config.js",
+        "download-manager/download-manager-state.js",
+        "download-manager/download-manager-ui.js",
+        "download-manager/*.js",
+        "detectors/video-detector.js",
+        "detectors/video/*.js",
+        "detectors/loom-detector.js",
+        "detectors/loom/*.js",
+        "detectors/vimeo-detector.js",
+        "detectors/vimeo/*.js",
+        "detectors/youtube-detector.js",
+        "detectors/wistia-detector.js",
+        "detectors/sprout-detector.js",
+        "detectors/skool-detector.js",
+        "detectors/mindvalley-detector.js",
+        "detectors/mindvalley-detector-working.js",
+        "detectors/mindvalley/*.js",
+        "content/content-messaging.js",
+        "content/content-loaders.js",
+        "content/content-detection.js",
+        "content/content-thumbnail.js",
+        "content/content-observer.js",
+        "utils/content/*.js",
+        "telemetry/index.js",
+        "telemetry/logger.js",
+        "telemetry/shared/*.js",
+        "telemetry/browser/*.js",
+        "telemetry/extension/*/*.js"
+      ],
+      "matches": [
+        "https://mindvalley.com/*",
+        "https://*.mindvalley.com/*",
+        "https://vimeo.com/*",
+        "https://*.vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://www.loom.com/*",
+        "https://*.loom.com/*",
+        "https://www.youtube.com/*",
+        "https://*.youtube.com/*",
+        "https://youtu.be/*",
+        "https://wistia.com/*",
+        "https://*.wistia.com/*",
+        "https://wistia.net/*",
+        "https://*.wistia.net/*",
+        "https://fast.wistia.net/*",
+        "https://fast.wistia.com/*"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen-faststream.html",
+        "offscreen-faststream-legacy.js",
+        "indexed-db.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "modules/**/*",
+        "handlers/**/*",
+        "utils/**/*",
+        "telemetry/**/*",
+        "content/**/*"
+      ],
+      "matches": [
+        "https://mindvalley.com/*",
+        "https://*.mindvalley.com/*",
+        "https://vimeo.com/*",
+        "https://*.vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://www.loom.com/*",
+        "https://*.loom.com/*",
+        "https://www.youtube.com/*",
+        "https://*.youtube.com/*",
+        "https://youtu.be/*",
+        "https://wistia.com/*",
+        "https://*.wistia.com/*",
+        "https://wistia.net/*",
+        "https://*.wistia.net/*",
+        "https://fast.wistia.net/*",
+        "https://fast.wistia.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

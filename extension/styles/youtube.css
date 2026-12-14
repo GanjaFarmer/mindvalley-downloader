@@ -1,0 +1,120 @@
+.youtube-url-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #fff3e0;
+  border-radius: 8px;
+  border: 1px solid #ffcc80;
+}
+
+.url-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.url-label {
+  font-weight: 500;
+  color: #e65100;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.url-label::before {
+  content: "🎯";
+  font-size: 14px;
+}
+
+.url-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.url-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ffb74d;
+  border-radius: 6px;
+  font-size: 12px;
+  background: white;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  line-height: 1.2;
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: #ff9800;
+  box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.1);
+}
+
+.copy-btn {
+  padding: 10px 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+}
+
+.copy-btn:hover {
+  background: #f57c00;
+  transform: translateY(-1px);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+  background: #ef6c00;
+}
+
+.copy-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.copy-btn.copied .copy-icon {
+  content: "✓";
+}
+
+.copy-btn.copied .copy-icon::after {
+  content: "✓";
+  font-size: 14px;
+}
+
+.yt-dlp-commands {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.yt-dlp-btn {
+  font-size: 13px;
+  font-weight: 500;
+  background: #2196f3;
+  color: white;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: auto;
+  height: auto;
+  white-space: nowrap;
+}
+
+.yt-dlp-btn:hover {
+  background: #1976d2;
+  transform: translateY(-1px);
+}
+
+.yt-dlp-btn:active {
+  background: #1565c0;
+  transform: translateY(0);
+}
+
+.yt-dlp-btn.copied {
+  background: #4caf50;
+}
